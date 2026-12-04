@@ -1,0 +1,268 @@
+@startuml
+title Sistema de Controle de Frequência
+
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam nodesep 60
+skinparam ranksep 70
+
+package "com.classes" {
+
+    package "DTO" {
+
+        class Funcionario {
+
+            - idFuncionario : String
+            - nomeFuncionario : String
+            - departamento : String
+            - equipe : String
+            - localTrabalho : String
+            - cargo : String
+            - dataAdmissao : Date
+            - ativo : boolean = true
+
+            + Funcionario()
+            + Funcionario(idFuncionario : String)
+            + Funcionario(idFuncionario : String, nomeFuncionario : String, departamento : String, equipe : String, localTrabalho : String, cargo : String, dataAdmissao : Date, ativo : boolean)
+
+            + getIdFuncionario() : String
+            + setIdFuncionario(idFuncionario : String) : void
+
+            + getNomeFuncionario() : String
+            + setNomeFuncionario(nomeFuncionario : String) : void
+
+            + getDepartamento() : String
+            + setDepartamento(departamento : String) : void
+
+            + getEquipe() : String
+            + setEquipe(equipe : String) : void
+
+            + getLocalTrabalho() : String
+            + setLocalTrabalho(localTrabalho : String) : void
+
+            + getCargo() : String
+            + setCargo(cargo : String) : void
+
+            + getDataAdmissao() : Date
+            + setDataAdmissao(dataAdmissao : Date) : void
+
+            + isAtivo() : boolean
+            + setAtivo(ativo : boolean) : void
+
+            + toString() : String
+        }
+
+        class RegistroPonto {
+
+            - idRegistroPonto : String
+            - idFuncionario : String
+            - dataTrabalho : Date
+            - ehFeriado : boolean
+            - horarioEntradaPrevisto : Time
+            - horarioSaidaPrevisto : Time
+            - situacaoPonto : String
+
+            + RegistroPonto()
+            + RegistroPonto(idRegistroPonto : String)
+            + RegistroPonto(idRegistroPonto : String, idFuncionario : String, dataTrabalho : Date, ehFeriado : boolean, horarioEntradaPrevisto : Time, horarioSaidaPrevisto : Time, situacaoPonto : String)
+
+            + getIdRegistroPonto() : String
+            + setIdRegistroPonto(idRegistroPonto : String) : void
+
+            + getIdFuncionario() : String
+            + setIdFuncionario(idFuncionario : String) : void
+
+            + getDataTrabalho() : Date
+            + setDataTrabalho(dataTrabalho : Date) : void
+
+            + isEhFeriado() : boolean
+            + setEhFeriado(ehFeriado : boolean) : void
+
+            + getHorarioEntradaPrevisto() : Time
+            + setHorarioEntradaPrevisto(horarioEntradaPrevisto : Time) : void
+
+            + getHorarioSaidaPrevisto() : Time
+            + setHorarioSaidaPrevisto(horarioSaidaPrevisto : Time) : void
+
+            + getSituacaoPonto() : String
+            + setSituacaoPonto(situacaoPonto : String) : void
+
+            + toString() : String
+        }
+
+        class MarcacaoPonto {
+
+            - idMarcacao : int
+            - idRegistroPonto : String
+            - dataHora : Timestamp
+            - tipoMarcacao : String
+
+            + MarcacaoPonto()
+            + MarcacaoPonto(idMarcacao : int)
+            + MarcacaoPonto(idMarcacao : int, idRegistroPonto : String, dataHora : Timestamp, tipoMarcacao : String)
+
+            + getIdMarcacao() : int
+            + setIdMarcacao(idMarcacao : int) : void
+
+            + getIdRegistroPonto() : String
+            + setIdRegistroPonto(idRegistroPonto : String) : void
+
+            + getDataHora() : Timestamp
+            + setDataHora(dataHora : Timestamp) : void
+
+            + getTipoMarcacao() : String
+            + setTipoMarcacao(tipoMarcacao : String) : void
+
+            + toString() : String
+        }
+
+        class Ausencia {
+
+            - idAusencia : int
+            - idRegistroPonto : String
+            - tipoAusencia : String
+            - ausenciaJustificada : boolean
+            - faltaSemAviso : boolean
+            - justificativa : String
+            - situacaoJustificativa : String = "NAO_APRESENTADA"
+
+            + Ausencia()
+            + Ausencia(idAusencia : int)
+            + Ausencia(idAusencia : int, idRegistroPonto : String, tipoAusencia : String, ausenciaJustificada : boolean, faltaSemAviso : boolean, justificativa : String, situacaoJustificativa : String)
+
+            + getIdAusencia() : int
+            + setIdAusencia(idAusencia : int) : void
+
+            + getIdRegistroPonto() : String
+            + setIdRegistroPonto(idRegistroPonto : String) : void
+
+            + getTipoAusencia() : String
+            + setTipoAusencia(tipoAusencia : String) : void
+
+            + isAusenciaJustificada() : boolean
+            + setAusenciaJustificada(ausenciaJustificada : boolean) : void
+
+            + isFaltaSemAviso() : boolean
+            + setFaltaSemAviso(faltaSemAviso : boolean) : void
+
+            + getJustificativa() : String
+            + setJustificativa(justificativa : String) : void
+
+            + getSituacaoJustificativa() : String
+            + setSituacaoJustificativa(situacaoJustificativa : String) : void
+
+            + toString() : String
+        }
+
+        class Sessao {
+
+            - administrador : boolean {readOnly}
+            - funcionario : Funcionario [0..1] {readOnly}
+            - idFuncionario : String [0..1] {readOnly}
+
+            + Sessao(administrador : boolean, funcionario : Funcionario)
+
+            + isAdministrador() : boolean
+            + getFuncionario() : Funcionario
+            + getIdFuncionario() : String
+        }
+    }
+
+    package "BO" {
+
+        class AutenticacaoBO {
+
+            {static} - LOGIN_ADMIN : String = "admin" {readOnly}
+            {static} - SENHA_ADMIN : String = "123" {readOnly}
+
+            + autenticar(login : String, senha : String) : Sessao
+        }
+    }
+
+    package "Util" {
+
+        class CalculadoraFrequencia <<utility>> {
+
+            - CalculadoraFrequencia()
+
+            {static} + calcularMinutosTrabalhados(marcacoes : List<MarcacaoPonto>) : long
+
+            {static} + calcularMinutosAtraso(registro : RegistroPonto, marcacoes : List<MarcacaoPonto>) : long
+
+            {static} + calcularMinutosSaidaAntecipada(registro : RegistroPonto, marcacoes : List<MarcacaoPonto>) : long
+
+            {static} + calcularMinutosPrevistos(registro : RegistroPonto) : long
+
+            {static} + calcularMinutosIntervalo(marcacoes : List<MarcacaoPonto>) : long
+
+            {static} - obterEntradaPrevista(registro : RegistroPonto) : LocalDateTime
+
+            {static} - obterSaidaPrevista(registro : RegistroPonto) : LocalDateTime
+
+            {static} - ordenarMarcacoes(marcacoes : List<MarcacaoPonto>) : List<MarcacaoPonto>
+        }
+    }
+}
+
+' ==========================================
+' COMPOSICOES
+' ==========================================
+
+Funcionario "1" *-- "0..*" RegistroPonto : possui
+
+RegistroPonto "1" *-- "0..*" MarcacaoPonto : contem
+
+RegistroPonto "1" *-- "0..1" Ausencia : possui
+
+' ==========================================
+' ASSOCIACOES
+' ==========================================
+
+Sessao "0..*" --> "0..1" Funcionario : identifica
+
+' ==========================================
+' DEPENDENCIAS
+' ==========================================
+
+AutenticacaoBO ..> Sessao : <<create>>
+
+AutenticacaoBO ..> Funcionario : utiliza
+
+CalculadoraFrequencia ..> RegistroPonto : utiliza
+
+CalculadoraFrequencia ..> MarcacaoPonto : utiliza
+
+' ==========================================
+' RESTRICOES DE NEGOCIO
+' ==========================================
+
+note right of RegistroPonto
+    {restricoes}
+    Uma jornada por funcionario e data.
+    Jornadas previstas nao podem se sobrepor.
+    Uma jornada com ausencia nao pode
+    possuir marcacoes de ponto.
+end note
+
+note bottom of MarcacaoPonto
+    {restricoes}
+    ENTRADA e SAIDA devem se alternar.
+    Uma jornada encerrada com marcacoes
+    deve possuir pares completos.
+end note
+
+note bottom of Ausencia
+    {restricao}
+    ausenciaJustificada = true
+    somente quando
+    situacaoJustificativa = ACEITA.
+end note
+
+note right of Sessao
+    {restricoes da autenticacao}
+    Administrador: funcionario nulo.
+    Funcionario: funcionario nao nulo.
+end note
+@enduml
