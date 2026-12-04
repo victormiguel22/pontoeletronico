@@ -158,9 +158,9 @@ package "com.classes" {
 
         class Sessao {
 
-            - administrador : boolean {readOnly}
-            - funcionario : Funcionario [0..1] {readOnly}
-            - idFuncionario : String [0..1] {readOnly}
+            - administrador : boolean 
+            - funcionario : Funcionario [0..1] 
+            - idFuncionario : String [0..1] 
 
             + Sessao(administrador : boolean, funcionario : Funcionario)
 
@@ -174,8 +174,8 @@ package "com.classes" {
 
         class AutenticacaoBO {
 
-            {static} - LOGIN_ADMIN : String = "admin" {readOnly}
-            {static} - SENHA_ADMIN : String = "123" {readOnly}
+            {static} - LOGIN_ADMIN : String = "admin" 
+            {static} - SENHA_ADMIN : String = "123" 
 
             + autenticar(login : String, senha : String) : Sessao
         }
